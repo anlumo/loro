@@ -256,6 +256,28 @@ Regressions:
   unchanged versions/frontiers, pop callbacks, subsequent parent history and
   notification cleanup when the manager is destroyed.
 
+## A step can be removed
+
+`UndoManager::remove_step(kind, span)` takes one step off a stack, wherever it
+is, and leaves the document as it is. For an application where a step must not
+be undone any more because of what others have built on it (it made a container
+that they have written into), while the steps before and after it stay.
+
+Code: `crates/loro-internal/src/undo/remove_step.rs`. The step's changes stay
+in the document, so for the steps before it they are what an edit with an
+excluded origin is: the row is split at the step, and the older part records
+the changes, read from the history as `catch_up` reads a stretch. The later
+part keeps what the row had recorded, which came after its last step. If an
+undo has copied a container that the step wrote into, the changes are recorded
+for the copy too, which has them. Removing the oldest step reads nothing.
+
+One difference from an excluded origin: the history does not show an op that
+changes nothing, such as deleting a key that is not there. It is not recorded.
+
+`the_others_do_what_they_do_without_it` (`crates/loro/tests/undo_remove_step.rs`)
+runs random scripts twice, with the step removed and with the same edit made
+with an excluded origin, and compares document and version after every call.
+
 ## Undo stack limit
 
 `UndoManagerInner::trim_undo_stack` removes the oldest undo items after a local

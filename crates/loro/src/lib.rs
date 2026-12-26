@@ -3376,6 +3376,12 @@ impl UndoManager {
         pub fn set_on_pop(&mut self, on_pop: Option<OnPop>);
         /// Clear the undo stack and the redo stack
         pub fn clear(&self);
+        /// Remove the step with this span, as passed to the push listener, from the undo or
+        /// the redo stack, wherever it is there. The document stays as it is, and the other
+        /// steps behave as if this one had been made with an excluded origin.
+        ///
+        /// Returns `Ok(false)` if there is no such step. The pop listener is not called.
+        pub fn remove_step(&self, kind: UndoOrRedo, span: CounterSpan) -> LoroResult<bool>;
         /// Will start a new group of changes, all subsequent changes will be merged
         /// into a new item on the undo stack. If we receive remote changes, we determine
         /// wether or not they are conflicting. If the remote changes are conflicting

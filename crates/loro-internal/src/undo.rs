@@ -30,6 +30,7 @@ pub(crate) mod movable_list;
 pub(crate) mod ownership;
 pub(crate) mod provenance;
 pub(crate) mod remap;
+mod remove_step;
 #[cfg(test)]
 mod split_span_tests;
 pub(crate) mod text_styles;
