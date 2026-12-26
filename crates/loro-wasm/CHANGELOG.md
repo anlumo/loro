@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.21.4
+
+### Patch Changes
+
+- f8605f7: Clarify in the JS API docs that `importBatch()` can throw after importing valid updates. Show how to use `importBatchDetailed()` to identify individual failures and batch rollbacks.
+
 ## 1.21.3
 
 ### Patch Changes
